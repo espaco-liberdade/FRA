@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIVRO DE FRANCÊS COMPLETO</title>
+  
+  <!-- Fontes Google: Playfair para títulos elegantes (vibe francesa) e Inter para legibilidade -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --france-blue: #0055A4;
+      --france-red: #EF4135;
+      --france-white: #FFFFFF;
+      --text-dark: #1f2937;
+      --bg-color: #f3f4f6;
+      --card-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      --hover-shadow: 0 10px 15px rgba(0,0,0,0.15);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-dark);
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    /* Header / Cabeçalho */
+    header {
+      background: linear-gradient(135deg, var(--france-blue) 0%, #003a70 100%);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      border-bottom: 5px solid var(--france-red);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4em;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      font-size: 1.1em;
+      margin-top: 10px;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    /* Container Principal */
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    /* ESTILOS DO ALERTA */
+    .alert-box {
+      background-color: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeeba;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 40px;
+      font-size: 0.9em;
+      box-shadow: var(--card-shadow);
+    }
+
+    .alert-box h4 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: #856404;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1em;
+      font-weight: 700;
+    }
+
+    .alert-box ul {
+      margin: 10px 0 0 20px;
+      padding: 0;
+      list-style-type: none;
+    }
+
+    .alert-box li {
+      margin-bottom: 5px;
+    }
+
+    /* Botão de Destaque (Topo - Aula 0) */
+    .destaque-btn {
+      display: block;
+      background-color: var(--text-dark);
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1em;
+      margin-bottom: 40px;
+      transition: all 0.3s ease;
+      box-shadow: var(--card-shadow);
+      border: 2px solid transparent;
+    }
+
+    .destaque-btn:hover {
+      background-color: var(--france-blue);
+      transform: translateY(-2px);
+      box-shadow: var(--hover-shadow);
+    }
+
+    /* Cards dos Módulos */
+    .module-section {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 40px;
+      box-shadow: var(--card-shadow);
+      border-left: 6px solid var(--france-blue);
+    }
+
+    .module-header {
+      margin-bottom: 25px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+    }
+
+    .module-title {
+      font-family: 'Playfair Display', serif;
+      color: var(--france-blue);
+      margin: 0;
+      font-size: 1.8em;
+    }
+
+    .module-level {
+      color: var(--france-red);
+      font-size: 0.9em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Grid de Botões das Aulas */
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 15px;
+    }
+
+    /* Estilo do Botão da Aula */
+    .lesson-btn {
+      display: flex;
+      flex-direction: column;
+      background-color: #f8f9fa;
+      border: 1px solid #e5e7eb;
+      padding: 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text-dark);
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lesson-btn:hover {
+      border-color: var(--france-blue);
+      background-color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 85, 164, 0.1);
+    }
+
+    .lesson-btn:hover .lesson-number {
+      background-color: var(--france-blue);
+      color: white;
+    }
+
+    .lesson-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9em;
+      font-weight: 700;
+      background-color: #e5e7eb;
+      color: #4b5563;
+      padding: 4px 10px;
+      border-radius: 4px;
+      width: fit-content;
+      margin-bottom: 8px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .lesson-name {
+      font-weight: 700;
+      font-size: 1.05em;
+      line-height: 1.3;
+      margin-bottom: 5px;
+      color: #1f2937;
+    }
+
+    .lesson-theme {
+      font-size: 0.85em;
+      color: #6b7280;
+    }
+
+    /* Botão Gabarito Final */
+    .gabarito-btn {
+      display: block;
+      background-color: var(--france-red);
+      color: #fff;
+      text-align: center;
+      padding: 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.2em;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+      box-shadow: var(--card-shadow);
+      text-transform: uppercase;
+    }
+    
+    .gabarito-btn:hover {
+        background-color: #c82318;
+        transform: translateY(-2px);
+        box-shadow: var(--hover-shadow);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px;
+      color: #6b7280;
+      font-size: 0.9em;
+      margin-top: 50px;
+      background-color: white;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .footer-line {
+      display: flex;
+      height: 4px;
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    /* Responsividade */
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8em; }
+      .module-section { padding: 20px; }
+      .lessons-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <h1>LIVRO DE FRANCÊS COMPLETO</h1>
+      <div class="subtitle">Uma Viagem Completa pela Língua Francesa, do A1 ao C2</div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- ALERTA DE COMPATIBILIDADE DE ÁUDIO -->
+    <div class="alert-box">
+      <h4>🔊 Compatibilidade de Áudio</h4>
+      <p>
+        Para melhor funcionamento dos áudios, utilize o <strong>Google Chrome (Android)</strong> ou <strong>Safari (iPhone)</strong>. 
+        O navegador da Xiaomi (Mi Browser) não é compatível com os áudios deste material, mas é muito simples resolver: basta baixar o navegador Chrome!
+      </p>
+      <p><strong>👉 Se estiver usando outro navegador no Android:</strong></p>
+      <ul>
+        <li>1. Abra <strong>Configurações</strong> do celular</li>
+        <li>2. Vá em <strong>Aplicativos</strong> → <strong>Aplicativos padrão</strong></li>
+        <li>3. Toque em <strong>Navegador</strong></li>
+        <li>4. Selecione <strong>Google Chrome</strong></li>
+        <li>5. Feche e abra novamente o link da aula.</li>
+      </ul>
+    </div>
+
+    <!-- BOTÃO DESTAQUE TOPO - AULA 0 -->
+    <a href="Https://espaco-liberdade.github.io/FRA0" class="destaque-btn">
+      🇫🇷 AULA 0: INTRODUÇÃO E ALFABETO FRANCÊS
+    </a>
+
+    <!-- MÓDULO 1 -->
+    <div class="module-section">
+      <div class="module-header">
+        <div class="module-level">Nível A1 (Aulas 1-10)</div>
+        <h2 class="module-title">Módulo 1: As Bases</h2>
+      </div>
+      <div class="lessons-grid">
+        <a href="Https://espaco-liberdade.github.io/FRA1" class="lesson-btn">
+          <span class="lesson-number">Aula 1</span>
+          <span class="lesson-name">Saudações e Apresentações</span>
+          <span class="lesson-theme">Cumprimentos, apresentar-se e a outros.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA2" class="lesson-btn">
+          <span class="lesson-number">Aula 2</span>
+          <span class="lesson-name">Informações Pessoais</span>
+          <span class="lesson-theme">Nome, idade, nacionalidade, morada.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA3" class="lesson-btn">
+          <span class="lesson-number">Aula 3</span>
+          <span class="lesson-name">A Família e os Amigos</span>
+          <span class="lesson-theme">Descrever a família e as relações.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA4" class="lesson-btn">
+          <span class="lesson-number">Aula 4</span>
+          <span class="lesson-name">A Cozinha</span>
+          <span class="lesson-theme">Utensílios, alimentos e ações básicas.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA5" class="lesson-btn">
+          <span class="lesson-number">Aula 5</span>
+          <span class="lesson-name">O Quarto</span>
+          <span class="lesson-theme">Descrever o quarto, objetos, rotinas.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA6" class="lesson-btn">
+          <span class="lesson-number">Aula 6</span>
+          <span class="lesson-name">A Casa de Banho</span>
+          <span class="lesson-theme">Objetos e ações de higiene pessoal.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA7" class="lesson-btn">
+          <span class="lesson-number">Aula 7</span>
+          <span class="lesson-name">A Sala de Estar</span>
+          <span class="lesson-theme">Móveis, eletrónicos, conversas informais.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA8" class="lesson-btn">
+          <span class="lesson-number">Aula 8</span>
+          <span class="lesson-name">O Escritório em Casa</span>
+          <span class="lesson-theme">Materiais de trabalho, vocabulário profissional.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA9" class="lesson-btn">
+          <span class="lesson-number">Aula 9</span>
+          <span class="lesson-name">A Sala de Jantar</span>
+          <span class="lesson-theme">Expressões para as refeições, servir e pedir.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA10" class="lesson-btn">
+          <span class="lesson-number">Aula 10</span>
+          <span class="lesson-name">Animais de Estimação</span>
+          <span class="lesson-theme">Falar sobre animais e os seus cuidados.</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- MÓDULO 2 -->
+    <div class="module-section">
+      <div class="module-header">
+        <div class="module-level">Nível A2 (Aulas 11-20)</div>
+        <h2 class="module-title">Módulo 2: O Dia a Dia</h2>
+      </div>
+      <div class="lessons-grid">
+        <a href="Https://espaco-liberdade.github.io/FRA11" class="lesson-btn">
+          <span class="lesson-number">Aula 11</span>
+          <span class="lesson-name">Compras no Supermercado</span>
+          <span class="lesson-theme">Alimentos, quantidades, preços.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA12" class="lesson-btn">
+          <span class="lesson-number">Aula 12</span>
+          <span class="lesson-name">Na Padaria e na Cafetaria</span>
+          <span class="lesson-theme">Pedir bebidas, doces, expressões de cortesia.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA13" class="lesson-btn">
+          <span class="lesson-number">Aula 13</span>
+          <span class="lesson-name">A Caminhar na Rua</span>
+          <span class="lesson-theme">Pedir e dar direções, pontos de referência.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA14" class="lesson-btn">
+          <span class="lesson-number">Aula 14</span>
+          <span class="lesson-name">Transportes Públicos</span>
+          <span class="lesson-theme">Comprar bilhetes, perguntar horários.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA15" class="lesson-btn">
+          <span class="lesson-number">Aula 15</span>
+          <span class="lesson-name">O Tempo e o Clima</span>
+          <span class="lesson-theme">Descrever o tempo, previsão meteorológica.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA16" class="lesson-btn">
+          <span class="lesson-number">Aula 16</span>
+          <span class="lesson-name">Roupas e Acessórios</span>
+          <span class="lesson-theme">Descrever vestuário, cores e materiais.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA17" class="lesson-btn">
+          <span class="lesson-number">Aula 17</span>
+          <span class="lesson-name">Compras de Roupa</span>
+          <span class="lesson-theme">Pedir tamanhos, provar, perguntar preços.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA18" class="lesson-btn">
+          <span class="lesson-number">Aula 18</span>
+          <span class="lesson-name">A Cidade</span>
+          <span class="lesson-theme">Descrever a cidade, localizar edifícios.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA19" class="lesson-btn">
+          <span class="lesson-number">Aula 19</span>
+          <span class="lesson-name">Hobbies e Tempo Livre</span>
+          <span class="lesson-theme">Falar sobre interesses e atividades.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA20" class="lesson-btn">
+          <span class="lesson-number">Aula 20</span>
+          <span class="lesson-name">Desportos e Atividades</span>
+          <span class="lesson-theme">Vocabulário de desportos, comentar resultados.</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- MÓDULO 3 -->
+    <div class="module-section">
+      <div class="module-header">
+        <div class="module-level">Nível B1 (Aulas 21-30)</div>
+        <h2 class="module-title">Módulo 3: Interações e Serviços</h2>
+      </div>
+      <div class="lessons-grid">
+        <a href="Https://espaco-liberdade.github.io/FRA21" class="lesson-btn">
+          <span class="lesson-number">Aula 21</span>
+          <span class="lesson-name">Em Restaurantes e Bares</span>
+          <span class="lesson-theme">Fazer pedidos completos, fazer uma reserva.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA22" class="lesson-btn">
+          <span class="lesson-number">Aula 22</span>
+          <span class="lesson-name">Saúde e Médicos</span>
+          <span class="lesson-theme">Descrever sintomas, marcar uma consulta.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA23" class="lesson-btn">
+          <span class="lesson-number">Aula 23</span>
+          <span class="lesson-name">Na Farmácia</span>
+          <span class="lesson-theme">Pedir medicamentos, compreender instruções.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA24" class="lesson-btn">
+          <span class="lesson-number">Aula 24</span>
+          <span class="lesson-name">A Escola e a Universidade</span>
+          <span class="lesson-theme">Falar sobre o percurso académico, disciplinas.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA25" class="lesson-btn">
+          <span class="lesson-number">Aula 25</span>
+          <span class="lesson-name">Profissões e Empregos</span>
+          <span class="lesson-theme">Descrever o trabalho, responsabilidades.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA26" class="lesson-btn">
+          <span class="lesson-number">Aula 26</span>
+          <span class="lesson-name">No Banco</span>
+          <span class="lesson-theme">Abrir conta, fazer depósitos, pedir informações.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA27" class="lesson-btn">
+          <span class="lesson-number">Aula 27</span>
+          <span class="lesson-name">Nos Correios</span>
+          <span class="lesson-theme">Enviar cartas e pacotes, preencher formulários.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA28" class="lesson-btn">
+          <span class="lesson-number">Aula 28</span>
+          <span class="lesson-name">Aparelhos Eletrónicos</span>
+          <span class="lesson-theme">Pedir ajuda com tecnologia, descrever problemas.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA29" class="lesson-btn">
+          <span class="lesson-number">Aula 29</span>
+          <span class="lesson-name">Lazer ao Ar Livre</span>
+          <span class="lesson-theme">Falar de atividades em parques e na natureza.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA30" class="lesson-btn">
+          <span class="lesson-number">Aula 30</span>
+          <span class="lesson-name">Festividades e Datas</span>
+          <span class="lesson-theme">Falar de tradições (Natal, Páscoa, aniversário).</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- MÓDULO 4 -->
+    <div class="module-section">
+      <div class="module-header">
+        <div class="module-level">Nível B2 (Aulas 31-40)</div>
+        <h2 class="module-title">Módulo 4: Cultura e Comunicação</h2>
+      </div>
+      <div class="lessons-grid">
+        <a href="Https://espaco-liberdade.github.io/FRA31" class="lesson-btn">
+          <span class="lesson-number">Aula 31</span>
+          <span class="lesson-name">Viagens e Aeroportos</span>
+          <span class="lesson-theme">Check-in, bagagem, controlo de segurança.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA32" class="lesson-btn">
+          <span class="lesson-number">Aula 32</span>
+          <span class="lesson-name">Hospedagem e Hotéis</span>
+          <span class="lesson-theme">Lidar com reservas, solicitar serviços, resolver problemas.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA33" class="lesson-btn">
+          <span class="lesson-number">Aula 33</span>
+          <span class="lesson-name">Cinema e Teatro</span>
+          <span class="lesson-theme">Expressar opiniões críticas e fundamentadas.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA34" class="lesson-btn">
+          <span class="lesson-number">Aula 34</span>
+          <span class="lesson-name">Música e Instrumentos</span>
+          <span class="lesson-theme">Discutir preferências musicais e géneros.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA35" class="lesson-btn">
+          <span class="lesson-number">Aula 35</span>
+          <span class="lesson-name">Tecnologia e Internet</span>
+          <span class="lesson-theme">Discutir o uso de e-mails, aplicações e a vida digital.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA36" class="lesson-btn">
+          <span class="lesson-number">Aula 36</span>
+          <span class="lesson-name">No Mercado / Feira</span>
+          <span class="lesson-theme">Negociar preços, falar da origem dos produtos.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA37" class="lesson-btn">
+          <span class="lesson-number">Aula 37</span>
+          <span class="lesson-name">Problemas do Dia a Dia</span>
+          <span class="lesson-theme">Reclamar educadamente, solicitar reparação.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA38" class="lesson-btn">
+          <span class="lesson-number">Aula 38</span>
+          <span class="lesson-name">Viagens Internacionais</span>
+          <span class="lesson-theme">Imigração, alfândega, situações complexas.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA39" class="lesson-btn">
+          <span class="lesson-number">Aula 39</span>
+          <span class="lesson-name">Sobre Filmes e Livros</span>
+          <span class="lesson-theme">Comparar obras, concordar e discordar.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA40" class="lesson-btn">
+          <span class="lesson-number">Aula 40</span>
+          <span class="lesson-name">Emergências</span>
+          <span class="lesson-theme">Contactar polícia/bombeiros, relatar um acidente.</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- MÓDULO 5 -->
+    <div class="module-section">
+      <div class="module-header">
+        <div class="module-level">Nível C1/C2 (Aulas 41-50)</div>
+        <h2 class="module-title">Módulo 5: Francês Avançado</h2>
+      </div>
+      <div class="lessons-grid">
+        <a href="Https://espaco-liberdade.github.io/FRA41" class="lesson-btn">
+          <span class="lesson-number">Aula 41</span>
+          <span class="lesson-name">O Restaurante Sofisticado</span>
+          <span class="lesson-theme">Usar vocabulário formal, entender pratos complexos.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA42" class="lesson-btn">
+          <span class="lesson-number">Aula 42</span>
+          <span class="lesson-name">Negociações e Compras</span>
+          <span class="lesson-theme">Negociar preços e condições de pagamento.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA43" class="lesson-btn">
+          <span class="lesson-number">Aula 43</span>
+          <span class="lesson-name">No Trabalho: Reuniões</span>
+          <span class="lesson-theme">Apresentar ideias, participar em reuniões formais.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA44" class="lesson-btn">
+          <span class="lesson-number">Aula 44</span>
+          <span class="lesson-name">Comunicações Formais</span>
+          <span class="lesson-theme">Escrever e-mails e fazer telefonemas formais.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA45" class="lesson-btn">
+          <span class="lesson-number">Aula 45</span>
+          <span class="lesson-name">Conversas Complexas</span>
+          <span class="lesson-theme">Estruturar uma argumentação, defender um ponto de vista.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA46" class="lesson-btn">
+          <span class="lesson-number">Aula 46</span>
+          <span class="lesson-name">Projetos e Apresentações</span>
+          <span class="lesson-theme">Descrever processos, resultados e metas.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA47" class="lesson-btn">
+          <span class="lesson-number">Aula 47</span>
+          <span class="lesson-name">Comunicação Digital</span>
+          <span class="lesson-theme">Debater o impacto das redes sociais.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA48" class="lesson-btn">
+          <span class="lesson-number">Aula 48</span>
+          <span class="lesson-name">Cozinha Avançada</span>
+          <span class="lesson-theme">Descrever receitas e técnicas culinárias.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA49" class="lesson-btn">
+          <span class="lesson-number">Aula 49</span>
+          <span class="lesson-name">Nuances da Língua Francesa</span>
+          <span class="lesson-theme">Gíria, expressões idiomáticas e registos de linguagem.</span>
+        </a>
+        <a href="Https://espaco-liberdade.github.io/FRA50" class="lesson-btn">
+          <span class="lesson-number">Aula 50</span>
+          <span class="lesson-name">Preparação para Certificação</span>
+          <span class="lesson-theme">Revisão geral e simulação de provas (DELF/DALF).</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- BOTÃO GABARITO FINAL -->
+    <a href="Https://espaco-liberdade.github.io/FRA0gabarito" class="gabarito-btn">
+      ✅ ACESSAR GABARITO COMPLETO
+    </a>
+
+  </div>
+
+  <footer>
+    <p>&copy; Apostila de Francês Completa. Todos os direitos reservados.</p>
+    <p>O Guia Definitivo do Zero ao C2</p>
+    
+    <div class="footer-line">
+      <div style="width: 33.33%; background-color: var(--france-blue);"></div>
+      <div style="width: 33.33%; background-color: white;"></div>
+      <div style="width: 33.33%; background-color: var(--france-red);"></div>
+    </div>
+  </footer>
+
+</body>
+</html>
